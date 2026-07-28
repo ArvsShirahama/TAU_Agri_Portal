@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block title %}Register for {{ program.title }} - Agrostudies Registration System{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'program_list' %}">Programs</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'program_detail' program.id %}">{{ program.title }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Register</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="card-title mb-0">Register for Program: {{ program.title }}</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-4">
+                    <i class="fas fa-info-circle me-2"></i> 
+                    Please review the program details and complete the registration form below.
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Program Information</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                                <strong>Program:</strong> {{ program.title }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Start Date:</strong> {{ program.start_date|date:"M d, Y" }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Location:</strong> {{ program.location }}
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Your Information</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                                <strong>Name:</strong> {{ user.first_name }} {{ user.last_name }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Email:</strong> {{ user.email }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Username:</strong> {{ user.username }}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                {% if user.is_staff or user.is_superuser %}
+                <div class="alert alert-warning my-5 text-center">
+                    <i class="fas fa-user-shield fa-2x mb-3"></i><br>
+                    <strong>Admins do not need to register for programs.</strong><br>
+                    If you need to manage program registrations, please use the admin dashboard or the Candidates section.
+                </div>
+                {% else %}
+                <form method="POST" class="needs-validation" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.notes.id_for_label }}" class="form-label">
+                            Additional Notes or Requirements (Optional)
+                        </label>
+                        {{ form.notes }}
+                        {% if form.notes.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.notes.errors }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            Please share any additional information that might be relevant for your application.
+                            This could include special accommodations, dietary requirements, or specific interests.
+                        </div>
+                    </div>
+                    
+                    <!-- Documents Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">Optional Documents</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text mb-3">
+                                You may upload the following documents now or later. Uploading is optional and not required to submit your registration.<br>
+                                <strong>If provided, documents must be in PDF, JPG, or PNG format and under 5MB in size.</strong><br>
+                                <span class="text-muted">Tip: Click or drag files to the input below. PDF, JPG, and PNG files are accepted.</span>
+                            </p>
+                            
+                            <!-- Transcript of Records (TOR) -->
+                            <div class="mb-3">
+                                <label for="{{ form.tor.id_for_label }}" class="form-label">
+                                    <strong>Transcript of Records (TOR)</strong>
+                                </label>
+                                {{ form.tor }}
+                                {% if form.tor.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.tor.errors }}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">{{ form.tor.help_text }}</div>
+                            </div>
+                            
+                            <!-- NC2 from TESDA -->
+                            <div class="mb-3">
+                                <label for="{{ form.nc2_tesda.id_for_label }}" class="form-label">
+                                    <strong>NC2 from TESDA</strong>
+                                </label>
+                                {{ form.nc2_tesda }}
+                                {% if form.nc2_tesda.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.nc2_tesda.errors }}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">{{ form.nc2_tesda.help_text }}</div>
+                            </div>
+                            
+                            
+                            
+                            <!-- Good Moral Character -->
+                            <div class="mb-3">
+                                <label for="{{ form.good_moral.id_for_label }}" class="form-label">
+                                    <strong>Good Moral Character</strong>
+                                </label>
+                                {{ form.good_moral }}
+                                {% if form.good_moral.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.good_moral.errors }}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">{{ form.good_moral.help_text }}</div>
+                            </div>
+                            
+                            <!-- NBI Clearance -->
+                            <div class="mb-3">
+                                <label for="{{ form.nbi_clearance.id_for_label }}" class="form-label">
+                                    <strong>NBI Clearance</strong>
+                                </label>
+                                {{ form.nbi_clearance }}
+                                {% if form.nbi_clearance.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.nbi_clearance.errors }}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">{{ form.nbi_clearance.help_text }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+                        <label class="form-check-label" for="termsCheck">
+                            I agree to the terms and conditions of the program
+                        </label>
+                        <div class="invalid-feedback">
+                            You must agree before submitting.
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-success" type="submit">
+                            <i class="fas fa-check-circle me-1"></i> Submit Registration
+                        </button>
+                        <a href="{% url 'program_detail' program.id %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Program
+                        </a>
+                    </div>
+                </form>
+                {% endif %}
+            </div>
+            <div class="card-footer text-muted">
+                <small>
+                    <i class="fas fa-info-circle me-1"></i> Your registration will be pending until reviewed by an administrator.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/program-register-validation.js"></script>
+{% endblock %}

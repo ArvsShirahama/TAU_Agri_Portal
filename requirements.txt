@@ -1,0 +1,78 @@
+# Core Django dependencies - Updated for CVE-2025-48432 & CVE-2025-26699
+Django>=5.2.7
+python-dotenv>=1.0.0
+
+# For handling file uploads and image processing
+Pillow>=9.5.0
+
+# For improved development experience
+django-debug-toolbar>=4.2.0
+# Local HTTPS dev server
+django-sslserver>=0.22.0
+
+# For deployment
+gunicorn>=21.2.0
+whitenoise>=6.5.0
+
+# Database adapters
+psycopg2-binary>=2.9.6  # For PostgreSQL
+dj-database-url>=2.1.0  # For database URL configuration
+# mysqlclient>=2.1.1  # For MySQL
+
+# For file storage (AWS S3 support)
+boto3>=1.28.0  # AWS SDK for Python
+django-storages>=1.14.2  # Django integration with S3 and other cloud storage
+
+# For REST API (if needed in the future)
+# djangorestframework>=3.14.0
+
+# For form improvements
+django-crispy-forms>=2.0
+crispy-bootstrap5>=0.7
+
+# Security enhancements
+django-csp>=3.7
+django-cors-headers>=4.2.0
+
+# For testing
+pytest>=7.3.1
+pytest-django>=4.5.2
+pytest-cov>=4.1.0
+
+# For export functionality
+openpyxl>=3.1.2  # For Excel export
+reportlab>=3.6.12  # For PDF generation
+django-import-export>=3.2.0  # For better CSV/Excel handling
+xlsxwriter>=3.1.0  # Alternative Excel library
+
+# For scheduled tasks (automatic backups)
+django-crontab>=0.7.1  # For cron job scheduling
+
+# For rate limiting
+django-ratelimit>=4.1.0  # For preventing brute-force attacks
+
+# For error tracking (optional - requires SENTRY_DSN env var)
+sentry-sdk>=1.40.0  # For production error monitoring
+
+# Security scanning
+pip-audit>=2.6.1  # For vulnerability scanning
+
+# For CAPTCHA protection
+django-recaptcha>=3.0.0  # For bot protection
+
+# For structured logging
+python-json-logger>=2.0.7  # For ELK stack compatibility
+
+# For caching and performance
+redis>=5.0.1  # Redis client
+django-redis>=5.4.0  # Django Redis cache backend
+django-cachalot>=2.6.1  # Automatic ORM caching
+
+# Modern Admin Interface
+django-unfold>=0.38.0  # Modern admin interface with custom theming
+
+# OAuth 2.0 Social Authentication
+django-allauth>=0.52.0  # Comprehensive social authentication
+requests>=2.31.0  # For OAuth API requests
+PyJWT>=2.8.0  # For JWT token handling in OAuth
+cryptography>=41.0.0

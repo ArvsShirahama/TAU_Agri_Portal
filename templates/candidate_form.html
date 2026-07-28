@@ -1,0 +1,723 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - AgroStudies{% endblock %}
+
+{% block extra_css %}
+<style>
+    .required-field label:after {
+        content: " *";
+        color: red;
+    }
+
+    .form-section {
+        border-bottom: 1px solid #eee;
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-section:last-child {
+        border-bottom: none;
+    }
+
+    .form-section-title {
+        margin-bottom: 1.5rem;
+        color: #0275d8;
+    }
+
+    .help-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    /* Style for locked/readonly form fields */
+    input[readonly],
+    select:disabled,
+    textarea[readonly],
+    input[type="file"]:disabled {
+        background-color: #f8f9fa !important;
+        opacity: 0.65;
+        cursor: not-allowed;
+        border-color: #dee2e6;
+    }
+
+    /* Style for locked form sections */
+    .form-section.locked input[readonly],
+    .form-section.locked select:disabled,
+    .form-section.locked textarea[readonly],
+    .form-section.locked input[type="file"]:disabled {
+        background-color: #e9ecef !important;
+        color: #6c757d;
+    }
+
+    /* Remove the gray background when in modify mode */
+    .modify-mode input[readonly],
+    .modify-mode select:disabled,
+    .modify-mode textarea[readonly],
+    .modify-mode input[type="file"]:disabled {
+        background-color: #fff !important;
+        opacity: 1;
+        cursor: text;
+        border-color: #ced4da;
+        color: #495057;
+    }
+
+    .modify-mode select:disabled {
+        cursor: pointer;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3">{{ title }}</h1>
+        <a href="{% if candidate %}{% url 'view_candidate' candidate.id %}{% else %}{% url 'candidate_list' %}{% endif %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Candidate Information Form</h5>
+        </div>
+        <div class="card-body">
+            <p class="text-muted mb-4">
+                <i class="fas fa-info-circle"></i> Fields marked with an asterisk (*) are required.
+            </p>
+
+            <!-- Modify Button -->
+            <div class="d-flex justify-content-end mb-3">
+                <button type="button" id="modifyBtn" class="btn btn-warning">
+                    <i class="fas fa-edit me-2"></i> Modify
+                </button>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+                
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-user me-2"></i> Personal Information
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-5 mb-3 required-field">
+                            <label for="{{ form.last_name.id_for_label }}" class="form-label">Surname</label>
+                            {{ form.last_name }}
+                            {% if form.last_name.errors %}
+                                <div class="text-danger">{{ form.last_name.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-5 mb-3 required-field">
+                            <label for="{{ form.first_name.id_for_label }}" class="form-label">First Name</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}
+                                <div class="text-danger">{{ form.first_name.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-2 mb-3">
+                            <label for="{{ form.middle_initial.id_for_label }}" class="form-label">M.I.</label>
+                            {{ form.middle_initial }}
+                            {% if form.middle_initial.errors %}
+                                <div class="text-danger">{{ form.middle_initial.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">Email Address</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="text-danger">{{ form.email.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.phone_number.id_for_label }}" class="form-label">Mobile number</label>
+                            {{ form.phone_number }}
+                            {% if form.phone_number.errors %}
+                                <div class="text-danger">{{ form.phone_number.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="{{ form.address.id_for_label }}" class="form-label">Home Address</label>
+                            {{ form.address }}
+                            {% if form.address.errors %}
+                                <div class="text-danger">{{ form.address.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.father_name.id_for_label }}" class="form-label">Father's Name</label>
+                            {{ form.father_name }}
+                            {% if form.father_name.errors %}
+                                <div class="text-danger">{{ form.father_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.mother_name.id_for_label }}" class="form-label">Mother's Name</label>
+                            {{ form.mother_name }}
+                            {% if form.mother_name.errors %}
+                                <div class="text-danger">{{ form.mother_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3 required-field">
+                            <label for="{{ form.date_of_birth.id_for_label }}" class="form-label">Date of Birth</label>
+                            {{ form.date_of_birth }}
+                            {% if form.date_of_birth.errors %}
+                                <div class="text-danger">{{ form.date_of_birth.errors }}</div>
+                            {% endif %}
+                            <div id="age-display" class="mt-2 fw-bold text-success" style="display: none;">
+                                Age: <span id="calculated-age"></span> years
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3 required-field">
+                            <label for="{{ form.gender.id_for_label }}" class="form-label">Sex</label>
+                            {{ form.gender }}
+                            {% if form.gender.errors %}
+                                <div class="text-danger">{{ form.gender.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="{{ form.religion.id_for_label }}" class="form-label">Religion</label>
+                            {{ form.religion }}
+                            {% if form.religion.errors %}
+                                <div class="text-danger">{{ form.religion.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3 required-field">
+                            <label for="{{ form.nationality.id_for_label }}" class="form-label">Nationality</label>
+                            {{ form.nationality }}
+                            {% if form.nationality.errors %}
+                                <div class="text-danger">{{ form.nationality.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3 required-field">
+                            <label for="{{ form.country_of_birth.id_for_label }}" class="form-label">Country of Birth</label>
+                            {{ form.country_of_birth }}
+                            {% if form.country_of_birth.errors %}
+                                <div class="text-danger">{{ form.country_of_birth.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.health_condition.id_for_label }}" class="form-label">Health Condition</label>
+                            {{ form.health_condition }}
+                            {% if form.health_condition.errors %}
+                                <div class="text-danger">{{ form.health_condition.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.health_remarks.id_for_label }}" class="form-label">Health Remarks</label>
+                            {{ form.health_remarks }}
+                            {% if form.health_remarks.errors %}
+                                <div class="text-danger">{{ form.health_remarks.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="{{ form.job_experience.id_for_label }}" class="form-label">Job Experience</label>
+                            {{ form.job_experience }}
+                            {% if form.job_experience.errors %}
+                                <div class="text-danger">{{ form.job_experience.errors }}</div>
+                            {% endif %}
+                            <div class="help-text">Describe your relevant work experience, including job titles, companies, and responsibilities.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Passport Information Section -->
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-passport me-2"></i> Passport Information
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-12 mb-3 required-field">
+                            <label for="{{ form.passport_number.id_for_label }}" class="form-label">Passport Number</label>
+                            {{ form.passport_number }}
+                            {% if form.passport_number.errors %}
+                                <div class="text-danger">{{ form.passport_number.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3 required-field">
+                            <label for="{{ form.passport_issue_date.id_for_label }}" class="form-label">Passport Issue Date</label>
+                            {{ form.passport_issue_date }}
+                            {% if form.passport_issue_date.errors %}
+                                <div class="text-danger">{{ form.passport_issue_date.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3 required-field">
+                            <label for="{{ form.passport_expiry_date.id_for_label }}" class="form-label">Passport Expiry Date</label>
+                            {{ form.passport_expiry_date }}
+                            {% if form.passport_expiry_date.errors %}
+                                <div class="text-danger">{{ form.passport_expiry_date.errors }}</div>
+                            {% endif %}
+                            <div class="help-text">Passport must be valid for at least 6 months after the program start date.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.passport_scan.id_for_label }}" class="form-label">Passport Scan <span class="badge bg-warning text-dark">Required</span></label>
+                            {% if candidate and candidate.passport_scan %}
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Document uploaded</span>
+                                    <a href="{{ candidate.passport_scan.url }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {{ form.passport_scan }}
+                            {% if form.passport_scan.errors %}
+                                <div class="text-danger">{{ form.passport_scan.errors }}</div>
+                            {% endif %}
+                            <div class="help-text">Passport information page (PDF, JPG, or PNG).</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.profile_image.id_for_label }}" class="form-label">Profile Image</label>
+                            {% if candidate and candidate.profile_image %}
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Image uploaded</span>
+                                    <a href="{{ candidate.profile_image.url }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {{ form.profile_image }}
+                            {% if form.profile_image.errors %}
+                                <div class="text-danger">{{ form.profile_image.errors }}</div>
+                            {% endif %}
+                            <div class="help-text">Profile photo (JPG, PNG, max 2MB).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="{{ form.license_scan.id_for_label }}" class="form-label">International Driver's License Scan <span class="badge bg-secondary">If Program Requires</span></label>
+                            {% if candidate and candidate.license_scan %}
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Document uploaded</span>
+                                    <a href="{{ candidate.license_scan.url }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {{ form.license_scan }}
+                            {% if form.license_scan.errors %}
+                                <div class="text-danger">{{ form.license_scan.errors }}</div>
+                            {% endif %}
+                            <div class="help-text">Upload license scan if applicable (PDF, JPG, or PNG).</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Academic Information Section -->
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-graduation-cap me-2"></i> Academic Information
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="{{ form.highest_education_level.id_for_label }}" class="form-label">Highest Educational Level</label>
+                            {{ form.highest_education_level }}
+                            {% if form.highest_education_level.errors %}
+                                <div class="text-danger">{{ form.highest_education_level.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="{{ form.field_of_study.id_for_label }}" class="form-label">Course</label>
+                            {{ form.field_of_study }}
+                            {% if form.field_of_study.errors %}
+                                <div class="text-danger">{{ form.field_of_study.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3 required-field">
+                            <label for="{{ form.university.id_for_label }}" class="form-label">University</label>
+                            {{ form.university }}
+                            {% if form.university.errors %}
+                                <div class="text-danger">{{ form.university.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.graduation_year.id_for_label }}" class="form-label">Graduation Year</label>
+                            {{ form.graduation_year }}
+                            {% if form.graduation_year.errors %}
+                                <div class="text-danger">{{ form.graduation_year.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.year_graduated.id_for_label }}" class="form-label">Year Graduated</label>
+                            {{ form.year_graduated }}
+                            {% if form.year_graduated.errors %}
+                                <div class="text-danger">{{ form.year_graduated.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3 required-field">
+                            <label for="{{ form.specialization.id_for_label }}" class="form-label">Primary Specialization</label>
+                            {{ form.specialization }}
+                            {% if form.specialization.errors %}
+                                <div class="text-danger">{{ form.specialization.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.secondary_specialization.id_for_label }}" class="form-label">Secondary Specialization</label>
+                            {{ form.secondary_specialization }}
+                            {% if form.secondary_specialization.errors %}
+                                <div class="text-danger">{{ form.secondary_specialization.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Information Section -->
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-info-circle me-2"></i> Additional Information
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.smokes.id_for_label }}" class="form-label">Smoking Habits</label>
+                            {{ form.smokes }}
+                            {% if form.smokes.errors %}
+                                <div class="text-danger">{{ form.smokes.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.shirt_size.id_for_label }}" class="form-label">Shirt Size</label>
+                            {{ form.shirt_size }}
+                            {% if form.shirt_size.errors %}
+                                <div class="text-danger">{{ form.shirt_size.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.shoes_size.id_for_label }}" class="form-label">Shoes Size</label>
+                            {{ form.shoes_size }}
+                            {% if form.shoes_size.errors %}
+                                <div class="text-danger">{{ form.shoes_size.errors }}</div>
+                            {% endif %}
+                            <div class="help-text">European size standard</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Required Documents Section -->
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-file-alt me-2"></i> Required Documents
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.academic_certificate.id_for_label }}" class="form-label">Academic Certificate</label>
+                            {% if candidate and candidate.academic_certificate %}
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Document uploaded</span>
+                                    <a href="{{ candidate.academic_certificate.url }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {{ form.academic_certificate }}
+                            {% if form.academic_certificate.errors %}
+                                <div class="text-danger">{{ form.academic_certificate.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.tor.id_for_label }}" class="form-label">Transcript of Records (TOR) <span class="badge bg-warning text-dark">Required</span></label>
+                            {% if candidate and candidate.tor %}
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Document uploaded</span>
+                                    <a href="{{ candidate.tor.url }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {{ form.tor }}
+                            {% if form.tor.errors %}
+                                <div class="text-danger">{{ form.tor.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.nc2_tesda.id_for_label }}" class="form-label">NC2 from TESDA</label>
+                            {% if candidate and candidate.nc2_tesda %}
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Document uploaded</span>
+                                    <a href="{{ candidate.nc2_tesda.url }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {{ form.nc2_tesda }}
+                            {% if form.nc2_tesda.errors %}
+                                <div class="text-danger">{{ form.nc2_tesda.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.diploma.id_for_label }}" class="form-label">Diploma <span class="badge bg-warning text-dark">Required</span></label>
+                            {% if candidate and candidate.diploma %}
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Document uploaded</span>
+                                    <a href="{{ candidate.diploma.url }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {{ form.diploma }}
+                            {% if form.diploma.errors %}
+                                <div class="text-danger">{{ form.diploma.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.good_moral.id_for_label }}" class="form-label">Good Moral Certificate <span class="badge bg-warning text-dark">Required</span></label>
+                            {% if candidate and candidate.good_moral %}
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Document uploaded</span>
+                                    <a href="{{ candidate.good_moral.url }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {{ form.good_moral }}
+                            {% if form.good_moral.errors %}
+                                <div class="text-danger">{{ form.good_moral.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.nbi_clearance.id_for_label }}" class="form-label">NBI Clearance <span class="badge bg-warning text-dark">Required</span></label>
+                            {% if candidate and candidate.nbi_clearance %}
+                                <div class="mb-2">
+                                    <span class="badge bg-success">Document uploaded</span>
+                                    <a href="{{ candidate.nbi_clearance.url }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {{ form.nbi_clearance }}
+                            {% if form.nbi_clearance.errors %}
+                                <div class="text-danger">{{ form.nbi_clearance.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="form-group text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                        <i class="fas fa-save me-2"></i> {{ button_text }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Form validation
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get form elements
+        const modifyBtn = document.getElementById('modifyBtn');
+        const submitBtn = document.querySelector('button[type="submit"]');
+        const form = document.querySelector('form');
+        const allInputs = form.querySelectorAll('input, select, textarea');
+        const allFileInputs = form.querySelectorAll('input[type="file"]');
+
+        let isModifyMode = false;
+        let originalValues = {};
+
+        // Store original values when page loads
+        function storeOriginalValues() {
+            originalValues = {};
+            allInputs.forEach(function(input) {
+                if (input.type === 'file') {
+                    // For file inputs, store the filename or empty if no file
+                    originalValues[input.id] = input.files.length > 0 ? input.files[0].name : '';
+                } else if (input.tagName.toLowerCase() === 'select') {
+                    originalValues[input.id] = input.value;
+                } else {
+                    originalValues[input.id] = input.value;
+                }
+            });
+        }
+
+        // Restore original values
+        function restoreOriginalValues() {
+            allInputs.forEach(function(input) {
+                if (input.type === 'file') {
+                    // For file inputs, we can't restore the actual file, but we can clear it
+                    input.value = '';
+                } else if (input.tagName.toLowerCase() === 'select') {
+                    input.value = originalValues[input.id] || '';
+                } else {
+                    input.value = originalValues[input.id] || '';
+                }
+            });
+
+            // Recalculate age if date of birth was changed
+            if (originalValues['{{ form.date_of_birth.id_for_label }}']) {
+                const age = calculateAge(originalValues['{{ form.date_of_birth.id_for_label }}']);
+                calculatedAge.textContent = age;
+                ageDisplay.style.display = 'block';
+            }
+        }
+
+        // Initially disable submit button and set fields as readonly
+        submitBtn.disabled = true;
+        submitBtn.style.display = 'none';
+
+        // Store original values on page load
+        storeOriginalValues();
+
+        // Calculate age when date of birth is entered
+        const dateOfBirthField = document.getElementById('{{ form.date_of_birth.id_for_label }}');
+        const ageDisplay = document.getElementById('age-display');
+        const calculatedAge = document.getElementById('calculated-age');
+
+        function calculateAge(birthdate) {
+            const today = new Date();
+            const birthDate = new Date(birthdate);
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            return age;
+        }
+
+        dateOfBirthField.addEventListener('change', function() {
+            if (this.value) {
+                const age = calculateAge(this.value);
+                calculatedAge.textContent = age;
+                ageDisplay.style.display = 'block';
+            } else {
+                ageDisplay.style.display = 'none';
+            }
+        });
+
+        // If date is already filled (e.g., on edit form), calculate age on page load
+        if (dateOfBirthField.value) {
+            const age = calculateAge(dateOfBirthField.value);
+            calculatedAge.textContent = age;
+            ageDisplay.style.display = 'block';
+        }
+
+        // Modify button click handler
+        modifyBtn.addEventListener('click', function() {
+            if (!isModifyMode) {
+                // Enter modify mode
+                isModifyMode = true;
+                modifyBtn.innerHTML = '<i class="fas fa-times me-2"></i> Cancel';
+                modifyBtn.classList.remove('btn-warning');
+                modifyBtn.classList.add('btn-secondary');
+                submitBtn.disabled = false;
+                submitBtn.style.display = 'inline-block';
+
+                // Enable all form fields
+                allInputs.forEach(function(input) {
+                    if (input.type === 'file') {
+                        input.disabled = false;
+                    } else if (input.tagName.toLowerCase() === 'select') {
+                        input.disabled = false;
+                    } else {
+                        input.readOnly = false;
+                    }
+                });
+
+                // Add visual indication that fields are editable
+                form.classList.add('modify-mode');
+            } else {
+                // Exit modify mode - restore original values
+                restoreOriginalValues();
+
+                isModifyMode = false;
+                modifyBtn.innerHTML = '<i class="fas fa-edit me-2"></i> Modify';
+                modifyBtn.classList.remove('btn-secondary');
+                modifyBtn.classList.add('btn-warning');
+                submitBtn.disabled = true;
+                submitBtn.style.display = 'none';
+
+                // Disable all form fields
+                allInputs.forEach(function(input) {
+                    if (input.type === 'file') {
+                        input.disabled = true;
+                    } else if (input.tagName.toLowerCase() === 'select') {
+                        input.disabled = true;
+                    } else {
+                        input.readOnly = true;
+                    }
+                });
+
+                // Remove visual indication
+                form.classList.remove('modify-mode');
+            }
+        });
+
+        // Form submission validation
+        form.addEventListener('submit', function(event) {
+            // No validation needed since we removed confirmation fields
+            // Form will submit normally
+        });
+    });
+</script>
+{% endblock %}

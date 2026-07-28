@@ -1,0 +1,943 @@
+/* Candidate Details Page Styling */
+
+/* Main container with background */
+.candidate-container {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 2rem 1.5rem;
+    min-height: calc(100vh - 60px);
+}
+
+/* Page header with animation */
+.page-header {
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.page-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #28a745, #17a2b8);
+    background-size: 200% auto;
+    animation: headerBorder 2s infinite;
+    border-radius: 2px;
+}
+
+@keyframes headerBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Card styling with hover effects */
+.info-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    padding: 1rem 1.5rem;
+    background: linear-gradient(90deg, #28a745, #20c997);
+    background-size: 200% auto;
+    color: white;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-position 0.5s ease;
+}
+
+.card-header:hover {
+    background-position: right center;
+}
+
+.card-header i {
+    font-size: 1.2rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Field groups */
+.field-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.field-item {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+.field-item:nth-child(1) { animation-delay: 0.1s; }
+.field-item:nth-child(2) { animation-delay: 0.2s; }
+.field-item:nth-child(3) { animation-delay: 0.3s; }
+.field-item:nth-child(4) { animation-delay: 0.4s; }
+
+.field-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.field-label i {
+    color: #28a745;
+    font-size: 0.9rem;
+}
+
+.field-value {
+    font-size: 1rem;
+    color: #212529;
+    font-weight: 500;
+    padding: 0.5rem;
+    background-color: rgba(0,0,0,0.02);
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.field-value:hover {
+    background-color: rgba(0,0,0,0.05);
+}
+
+.field-value.highlight {
+    border-left: 3px solid #28a745;
+    padding-left: 0.7rem;
+}
+
+/* Document upload section */
+.documents-section {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.document-items {
+    margin-top: 1rem;
+}
+
+.document-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.document-item:hover {
+    border-color: #28a745;
+    background: #f8f9fa;
+    transform: translateX(5px);
+}
+
+.document-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    color: #28a745;
+}
+
+.document-info {
+    flex-grow: 1;
+}
+
+.document-name {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.document-status {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+.document-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.upload-button {
+    padding: 0.5rem 1rem;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.upload-button:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.upload-button i {
+    font-size: 0.9rem;
+}
+
+.view-button {
+    padding: 0.5rem 1rem;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.view-button:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+.view-button i {
+    font-size: 0.9rem;
+}
+
+/* Status badges */
+.status-badge {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-badge.pending {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.status-badge.approved {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-badge.rejected {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.status-badge.uploaded {
+    background: #cce5ff;
+    color: #004085;
+    border: 1px solid #b8daff;
+}
+
+.status-badge.not-uploaded {
+    background: #e2e3e5;
+    color: #383d41;
+    border: 1px solid #d6d8db;
+}
+
+/* Progress indicator */
+.progress-container {
+    margin: 2rem 0;
+    position: relative;
+    padding: 0 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: #e9ecef;
+    border-radius: 2px;
+    position: relative;
+    margin: 2rem 0;
+}
+
+.progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #28a745, #20c997);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-top: -12px;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.step-dot {
+    width: 24px;
+    height: 24px;
+    background: white;
+    border: 2px solid #28a745;
+    border-radius: 50%;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-dot.active {
+    background: #28a745;
+    box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.2);
+}
+
+.step-dot.active i {
+    color: white;
+    font-size: 0.8rem;
+}
+
+.step-dot.completed {
+    background: #28a745;
+}
+
+.step-dot.completed i {
+    color: white;
+    font-size: 0.8rem;
+}
+
+.step-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    text-align: center;
+    max-width: 120px;
+}
+
+/* Action buttons */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: flex-end;
+}
+
+.action-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.action-btn.primary {
+    background: #28a745;
+    color: white;
+}
+
+.action-btn.primary:hover {
+    background: #218838;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn.secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.action-btn.secondary:hover {
+    background: #5a6268;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn.danger {
+    background: #dc3545;
+    color: white;
+}
+
+.action-btn.danger:hover {
+    background: #c82333;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* File upload dropzone */
+.upload-dropzone {
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    margin: 1.5rem 0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-dropzone:hover {
+    border-color: #28a745;
+    background: rgba(40, 167, 69, 0.05);
+}
+
+.upload-dropzone.dragover {
+    border-color: #28a745;
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    color: #28a745;
+    margin-bottom: 1rem;
+}
+
+.upload-text {
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.upload-note {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+
+/* Tablet devices (768px to 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .candidate-container {
+        padding: 1.5rem;
+    }
+    
+    .field-group {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+    
+    /* Improve touch targets on tablets */
+    .action-btn, .upload-button, .view-button {
+        min-height: 44px;
+        padding: 0.6rem 1.2rem;
+    }
+    
+    /* Better spacing between items */
+    .info-card {
+        margin-bottom: 2rem;
+    }
+    
+    /* Adjust document items for better touch */
+    .document-item {
+        padding: 1.25rem;
+    }
+}
+
+/* Large mobile devices (480px to 767px) */
+@media (min-width: 480px) and (max-width: 767px) {
+    .candidate-container {
+        padding: 1.25rem;
+    }
+    
+    .field-group {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .progress-steps {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-left: 12px;
+    }
+    
+    .progress-bar {
+        height: 100%;
+        width: 4px;
+        margin: 0;
+        position: absolute;
+        left: 12px;
+        top: 0;
+    }
+    
+    .progress-fill {
+        width: 4px;
+        height: var(--progress-height);
+    }
+    
+    .progress-step {
+        flex-direction: row;
+        gap: 1rem;
+    }
+    
+    .step-label {
+        margin: 0;
+        text-align: left;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .action-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.75rem 0;
+    }
+    
+    /* Larger touch targets */
+    .upload-button, .view-button {
+        padding: 0.75rem 1.25rem;
+        min-height: 44px;
+        margin: 0.25rem;
+    }
+    
+    /* Adjusting font sizes */
+    .card-header {
+        font-size: 1.1rem;
+    }
+    
+    .field-label {
+        font-size: 0.95rem;
+    }
+}
+
+/* Small mobile devices (less than 480px) */
+@media (max-width: 479px) {
+    .candidate-container {
+        padding: 0.75rem;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .field-group {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .progress-container {
+        margin: 1.5rem 0;
+    }
+    
+    .progress-steps {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-left: 12px;
+    }
+    
+    .progress-bar {
+        height: 100%;
+        width: 4px;
+        margin: 0;
+        position: absolute;
+        left: 12px;
+        top: 0;
+    }
+    
+    .progress-fill {
+        width: 4px;
+        height: var(--progress-height);
+    }
+    
+    .progress-step {
+        flex-direction: row;
+        gap: 1rem;
+    }
+    
+    .step-label {
+        margin: 0;
+        text-align: left;
+        font-size: 0.8rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        width: 100%;
+    }
+    
+    .action-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.75rem 0;
+        font-size: 0.9rem;
+    }
+    
+    /* Extra large touch targets for small screens */
+    .upload-button, .view-button {
+        padding: 0.85rem 1rem;
+        min-height: 48px;
+        width: 100%;
+        margin-bottom: 0.5rem;
+        justify-content: center;
+    }
+    
+    .document-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .document-icon {
+        margin-bottom: 0.5rem;
+        margin-right: 0;
+    }
+    
+    .document-actions {
+        margin-top: 1rem;
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    .info-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Adjusting font sizes */
+    .card-header {
+        font-size: 1rem;
+        padding: 0.85rem 1rem;
+    }
+    
+    .field-label {
+        font-size: 0.85rem;
+    }
+    
+    .field-value {
+        font-size: 0.95rem;
+        padding: 0.75rem 0.5rem;
+    }
+}
+
+/* Compact Documents Grid Styles */
+.documents-compact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.doc-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 2px solid #28a745;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    min-height: 120px;
+    text-align: center;
+}
+
+.doc-card:hover {
+    border-color: #20c997;
+    box-shadow: 0 6px 12px rgba(40, 167, 69, 0.2);
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+.doc-card.doc-missing {
+    border-color: #dee2e6;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    opacity: 0.6;
+}
+
+.doc-card.doc-missing:hover {
+    border-color: #dee2e6;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.6;
+}
+
+.doc-icon {
+    font-size: 2rem;
+    color: #28a745;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.doc-card:hover .doc-icon {
+    font-size: 2.3rem;
+    color: #20c997;
+    transform: scale(1.1);
+}
+
+.doc-card.doc-missing .doc-icon {
+    color: #adb5bd;
+}
+
+.doc-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.doc-card.doc-missing .doc-name {
+    color: #6c757d;
+}
+
+.doc-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.doc-link:hover {
+    background: #218838;
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.doc-status {
+    color: #adb5bd;
+    font-size: 1.5rem;
+}
+
+/* Responsive design for documents */
+@media (max-width: 1024px) {
+    .documents-compact-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+        gap: 0.8rem;
+    }
+    
+    .doc-card {
+        padding: 0.8rem;
+        min-height: 110px;
+    }
+    
+    .doc-icon {
+        font-size: 1.8rem;
+        margin-bottom: 0.4rem;
+    }
+    
+    .doc-name {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .documents-compact-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 0.7rem;
+    }
+    
+    .doc-card {
+        padding: 0.7rem;
+        min-height: 100px;
+    }
+    
+    .doc-icon {
+        font-size: 1.6rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .doc-name {
+        font-size: 0.7rem;
+        margin-bottom: 0.35rem;
+    }
+    
+    .doc-link {\r
+        width: 28px;\r
+        height: 28px;\r
+        font-size: 0.8rem;\r
+    }\r
+}\r
+\r
+@media (max-width: 480px) {\r
+    .documents-compact-grid {\r
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));\r
+        gap: 0.6rem;\r
+    }\r
+    \r
+    .doc-card {\r
+        padding: 0.6rem;\r
+        min-height: 90px;\r
+    }\r
+    \r
+    .doc-icon {\r
+        font-size: 1.4rem;\r
+        margin-bottom: 0.25rem;\r
+    }\r
+    \r
+    .doc-name {\r
+        font-size: 0.65rem;\r
+        margin-bottom: 0.3rem;\r
+    }\r
+    \r
+    .doc-link {\r
+        width: 26px;\r
+        height: 26px;\r
+        font-size: 0.75rem;\r
+    }\r
+    \r
+    .doc-card:hover .doc-icon {\r
+        font-size: 1.5rem;\r
+    }\r
+}\r
+\r
+/* --- View + Download action row inside doc-card --- */\r
+.doc-actions-row {\r
+    display: flex;\r
+    align-items: center;\r
+    justify-content: center;\r
+    gap: 0.4rem;\r
+    margin-top: 0.25rem;\r
+}\r
+\r
+/* View button – eye icon, blue circle */\r
+.doc-view-btn {\r
+    display: inline-flex;\r
+    align-items: center;\r
+    justify-content: center;\r
+    width: 32px;\r
+    height: 32px;\r
+    background: #3b82f6;\r
+    color: #fff;\r
+    border: none;\r
+    border-radius: 50%;\r
+    font-size: 0.85rem;\r
+    cursor: pointer;\r
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;\r
+    padding: 0;\r
+    flex-shrink: 0;\r
+}\r
+\r
+.doc-view-btn:hover {\r
+    background: #2563eb;\r
+    transform: scale(1.15);\r
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.35);\r
+}\r
+    .doc-link {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .documents-compact-grid {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+        gap: 0.6rem;
+    }
+
+    .doc-card {
+        padding: 0.6rem;
+        min-height: 90px;
+    }
+
+    .doc-icon {
+        font-size: 1.4rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .doc-name {
+        font-size: 0.65rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .doc-link {
+        width: 26px;
+        height: 26px;
+        font-size: 0.75rem;
+    }
+
+    .doc-card:hover .doc-icon {
+        font-size: 1.5rem;
+    }
+}
+
+/* --- View + Download action row inside doc-card --- */
+.doc-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+}
+
+/* View button - eye icon, blue circle */
+.doc-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.doc-view-btn:hover {
+    background: #2563eb;
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.35);
+}

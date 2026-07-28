@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% load file_filters %}
+{% load static %}
+
+{% block title %}My Profile - Agrostudies Registration System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="profile-page{% if form_with_errors %} profile-page--editing{% endif %}">
+    {% include "profile/flip_stack.html" %}
+
+    <!-- Applications (for non-staff users) -->
+    {% if not user.is_staff %}
+    <div id="section-applications" class="info-card section-anchor">
+        <div class="info-card-header">
+            <div class="info-card-icon">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+            <h5 class="info-card-title">My Applications</h5>
+        </div>
+
+        {% if registrations or candidate_apps %}
+        {% for reg in registrations %}
+        <div class="application-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div class="flex-grow-1">
+                    <div class="application-program">
+                        <i class="fas fa-seedling text-success me-2"></i>
+                        <a href="{% url 'program_detail' reg.program.id %}">{{ reg.program.title }}</a>
+                    </div>
+                    <div class="application-meta">
+                        <i class="fas fa-calendar me-1"></i>{{ reg.registration_date|date:"M d, Y" }}
+                        <span class="mx-2">•</span>
+                        <span class="badge bg-info">Registration</span>
+                    </div>
+                </div>
+                <div>
+                    {% if reg.status == 'approved' %}
+                    <span class="badge bg-success px-3 py-2">Approved</span>
+                    {% elif reg.status == 'rejected' %}
+                    <span class="badge bg-danger px-3 py-2">Rejected</span>
+                    {% else %}
+                    <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% for cand in candidate_apps %}
+        <div class="application-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div class="flex-grow-1">
+                    <div class="application-program">
+                        <i class="fas fa-seedling text-success me-2"></i>
+                        {% if cand.program %}
+                        <a href="{% url 'program_detail' cand.program.id %}">{{ cand.program.title }}</a>
+                        {% else %}
+                        <em>Unassigned program</em>
+                        {% endif %}
+                    </div>
+                    <div class="application-meta">
+                        <i class="fas fa-calendar me-1"></i>{{ cand.created_at|date:"M d, Y" }}
+                        <span class="mx-2">•</span>
+                        <span class="badge bg-primary">Application</span>
+                        <div class="mt-2">
+                            <a href="{% url 'edit_candidate' cand.id %}" class="btn btn-primary btn-sm me-2">
+                                <i class="fas fa-edit"></i> Edit Application
+                            </a>
+                            <a href="{% url 'cancel_application' cand.id %}" class="btn btn-danger btn-sm">
+                                <i class="fas fa-times-circle"></i> Cancel Application
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="badge bg-secondary px-3 py-2">{{ cand.status }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-inbox"></i>
+            </div>
+            <h5>No Applications Yet</h5>
+            <p>You haven't submitted any applications.</p>
+            <a href="{% url 'program_list' %}" class="btn-edit-profile mt-3">
+                <i class="fas fa-search me-2"></i>Browse Programs
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- Clear All Documents Confirmation Modal -->
+<div class="modal fade" id="clearAllDocsModal" tabindex="-1" aria-labelledby="clearAllDocsModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="clearAllDocsModalLabel">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Clear All Documents
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-3"><strong>Are you sure you want to clear all required documents?</strong></p>
+                <p class="text-muted mb-2">This will remove the following documents:</p>
+                <ul class="text-muted">
+                    <li>Transcript of Records (TOR)</li>
+                    <li>NC2 from TESDA</li>
+                    <li>Diploma</li>
+                    <li>Good Moral Character</li>
+                    <li>NBI Clearance</li>
+                    <li>Passport Scan</li>
+                    <li>Academic Certificate</li>
+                </ul>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>Warning:</strong> This action cannot be undone. You will need to re-upload all documents.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Cancel
+                </button>
+                <form method="post" action="{% url 'clear_all_documents' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash-alt me-1"></i>Yes, Clear All Documents
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const page = document.querySelector('.profile-page');
+        const dobInput = document.getElementById('{{ p_form.date_of_birth.id_for_label }}');
+        const ageInput = document.getElementById('calculated_age');
+
+        function calculateAge() {
+            if (dobInput && ageInput && dobInput.value) {
+                const dob = new Date(dobInput.value);
+                const today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                const m = today.getMonth() - dob.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
+                ageInput.value = age >= 0 ? age : 0;
+            } else if (ageInput) {
+                ageInput.value = '';
+            }
+        }
+
+        if (dobInput) {
+            dobInput.addEventListener('change', calculateAge);
+            calculateAge();
+        }
+
+        function setEditing(on) {
+            if (!page) return;
+            if (on) {
+                page.classList.add('profile-page--editing');
+                document.body.classList.add('profile-editing-open');
+            } else {
+                page.classList.remove('profile-page--editing');
+                document.body.classList.remove('profile-editing-open');
+            }
+            document.querySelectorAll('.js-profile-edit-toggle').forEach(function (btn) {
+                btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+            });
+        }
+
+        document.querySelectorAll('.js-profile-edit-toggle').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setEditing(true);
+            });
+        });
+
+        var form = document.getElementById('profileMainForm');
+        var cancelBtn = document.getElementById('btnProfileEditCancel');
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', function () {
+                if (form) {
+                    form.reset();
+                }
+                calculateAge();
+                setEditing(false);
+                var card = document.querySelector('#section-student-profile');
+                if (card && typeof card.scrollIntoView === 'function') {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
+
+        if (page && page.classList.contains('profile-page--editing')) {
+            document.body.classList.add('profile-editing-open');
+            var firstErr = page.querySelector('.is-invalid, .invalid-feedback.d-block');
+            if (firstErr && typeof firstErr.scrollIntoView === 'function') {
+                firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    });
+</script>
+{% endblock %}

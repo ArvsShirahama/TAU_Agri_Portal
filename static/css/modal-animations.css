@@ -1,0 +1,266 @@
+/* Modal Animations for Login/Registration/Admin Registration - ALL ANIMATIONS DISABLED */
+
+/* Entrance animation for modals - disabled */
+@keyframes modalZoomIn {
+    0%, 100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Exit animation for modals - disabled */
+@keyframes modalZoomOut {
+    0%, 100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Border animation for modals - disabled */
+@keyframes borderPulse {
+    0%, 50%, 100% {
+        box-shadow: none;
+    }
+}
+
+/* Staggered form field animations - disabled */
+@keyframes fadeInUp {
+    0%, 100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Applied to modal dialogs - animations disabled */
+.modal-dialog.animate-zoom-in .modal-content {
+    animation: none;
+}
+
+.modal-dialog.animate-zoom-out .modal-content {
+    animation: none;
+}
+
+/* Applied to the border element - animation disabled */
+.modal-content.animate-border,
+.animate-border-box {
+    animation: none;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Apply animations to form elements - disabled */
+.animate-field {
+    animation: none;
+    opacity: 1;
+}
+
+/* Different delays for different fields - all disabled */
+.animate-field:nth-child(1) { animation-delay: 0s; }
+.animate-field:nth-child(2) { animation-delay: 0s; }
+.animate-field:nth-child(3) { animation-delay: 0s; }
+.animate-field:nth-child(4) { animation-delay: 0s; }
+.animate-field:nth-child(5) { animation-delay: 0s; }
+.animate-field:nth-child(6) { animation-delay: 0s; }
+.animate-field:nth-child(7) { animation-delay: 0s; }
+
+/* Special animation for the form header - disabled */
+.modal-header {
+    transition: none;
+}
+
+.modal-header:hover {
+    background-position: center;
+}
+
+/* Modal animations for Agrostudies Registration System */
+
+/* Base animations for modals */
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+}
+
+.modal.show .modal-dialog {
+    transform: translate(0, 0);
+}
+
+/* Prevent double scrollbar when any modal is open */
+body.modal-open {
+    overflow: hidden !important;
+}
+
+html:has(body.modal-open) {
+    overflow: hidden !important;
+}
+
+/* Touch-friendly modals — mobile-first base */
+.modal-header .btn-close {
+    padding: 1rem;
+    margin: -0.5rem -0.5rem -0.5rem auto;
+    font-size: 1.25rem;
+}
+
+/* --- MOBILE-FIRST MODAL RESPONSIVE --- */
+/* Base = small mobile (320px+) */
+.modal-dialog {
+    margin: 0.25rem;
+    max-width: calc(100% - 0.5rem);
+}
+
+.modal-body {
+    padding: 0.85rem;
+}
+
+.modal-header {
+    padding: 0.85rem 1rem;
+}
+
+.modal-footer {
+    padding: 0.75rem;
+    flex-direction: column;
+}
+
+.modal-footer .btn {
+    width: 100%;
+    margin: 0.25rem 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Prevent iOS zoom on form fields */
+.modal-body .form-control,
+.modal-body .form-select,
+.modal-body .input-group {
+    font-size: 16px;
+    min-height: 44px;
+    margin-bottom: 1rem;
+}
+
+.modal-body label {
+    margin-bottom: 0.5rem;
+}
+
+/* Small devices (576px+) */
+@media (min-width: 576px) {
+    .modal-dialog {
+        margin: 0.5rem;
+        max-width: calc(100% - 1rem);
+    }
+
+    .modal-body {
+        padding: 1rem;
+    }
+
+    .modal-footer {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .modal-footer .btn {
+        width: auto;
+        flex: 1;
+        min-height: 44px;
+    }
+}
+
+/* Tablets (768px+) */
+@media (min-width: 768px) {
+    .modal-dialog {
+        margin: 0.75rem;
+        max-width: calc(100% - 1.5rem);
+    }
+
+    .modal-body {
+        padding: 1.25rem;
+    }
+
+    .modal-header {
+        padding: 1rem 1.25rem;
+    }
+
+    .modal-body .form-control,
+    .modal-body .form-select,
+    .modal-body .input-group {
+        font-size: inherit;
+        min-height: auto;
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Desktop (992px+) */
+@media (min-width: 992px) {
+    .modal-dialog {
+        margin: 1.75rem auto;
+        max-width: 500px;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+}
+
+/* Custom animations for each modal type - all animations disabled */
+#loginModal .modal-content {
+    background: #ffffff;
+}
+
+#loginModal .animate-border-box {
+    animation: none;
+    box-shadow: none;
+}
+
+#registerModal .modal-content {
+    background: #ffffff;
+}
+
+#registerModal .animate-border-box {
+    animation: none;
+    box-shadow: none;
+}
+
+#adminRegisterModal .modal-content {
+    background: #ffffff;
+}
+
+#adminRegisterModal .animate-border-box {
+    animation: none;
+    box-shadow: none;
+}
+
+/* Custom glow animations - all disabled */
+@keyframes loginBorderPulse {
+    0%, 50%, 100% {
+        box-shadow: none;
+    }
+}
+
+@keyframes registerBorderPulse {
+    0%, 50%, 100% {
+        box-shadow: none;
+    }
+}
+
+@keyframes adminBorderPulse {
+    0%, 50%, 100% {
+        box-shadow: none;
+    }
+}
+
+/* Animated gradient backgrounds for headers - disabled */
+.modal-header.bg-gradient-primary-to-secondary {
+    background-size: 100% 100%;
+    background: #1e7e34;
+}
+
+.modal-header.bg-gradient-success-to-secondary {
+    background-size: 100% 100%;
+    background: #28a745;
+}
+
+.modal-header.bg-gradient-danger-to-dark {
+    background-size: 100% 100%;
+    background: #dc3545;
+}

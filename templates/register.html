@@ -1,0 +1,416 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Agrostudies Registration System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/register-redesigned.css">
+{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-card">
+        <!-- Header Section -->
+        <div class="register-header">
+            <h1>Create Your Account</h1>
+            <p>Join Agrostudies and explore amazing opportunities</p>
+        </div>
+
+        <!-- OAuth Status Display -->
+        {% if oauth_data %}
+        <div class="oauth-badge-box">
+            <div class="oauth-badge-content">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <strong>Email Verified</strong>
+                    <p>Your {{ oauth_data.provider|title }} account has been verified</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Registration Form -->
+        <form id="registerForm" method="POST" enctype="multipart/form-data" class="register-form" novalidate>
+            {% csrf_token %}
+
+            <!-- Step 1: Account Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="step-number">1</span>
+                    <h3>Account Setup</h3>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.username.id_for_label }}">Username *</label>
+                        {{ form.username }}
+                        <small>3-20 characters: letters, numbers, underscores</small>
+                        {% if form.username.errors %}
+                            <span class="error-text">{{ form.username.errors }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email Address *
+                            {% if oauth_data %}<span class="verified-badge">✓ Verified</span>{% endif %}
+                        </label>
+                        {% if oauth_data %}
+                            <input type="email" class="form-control readonly" value="{{ oauth_data.email }}" readonly>
+                            <small>Pre-filled and verified by {{ oauth_data.provider|title }}</small>
+                        {% else %}
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <span class="error-text">{{ form.email.errors }}</span>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if not oauth_data %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.confirm_email.id_for_label }}">Confirm Email *</label>
+                        {{ form.confirm_email }}
+                        {% if form.confirm_email.errors %}
+                            <span class="error-text">{{ form.confirm_email.errors }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="form-row">
+                    {% if oauth_data %}
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <div class="oauth-notice">
+                            <i class="fas fa-lock"></i>
+                            <span>Secure password auto-generated for OAuth accounts</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="form-group">
+                        <label for="{{ form.password1.id_for_label }}">Password *</label>
+                        {{ form.password1 }}
+                        <small>At least 8 characters with uppercase, lowercase, and numbers</small>
+                        {% if form.password1.errors %}
+                            <span class="error-text">{{ form.password1.errors }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.password2.id_for_label }}">Confirm Password *</label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}
+                            <span class="error-text">{{ form.password2.errors }}</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Step 2: Basic Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="step-number">2</span>
+                    <h3>Basic Information</h3>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.last_name.id_for_label }}">Last Name *</label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}<span class="error-text">{{ form.last_name.errors }}</span>{% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.first_name.id_for_label }}">First Name *</label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}<span class="error-text">{{ form.first_name.errors }}</span>{% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.middle_initial.id_for_label }}">Middle Initial</label>
+                        {{ form.middle_initial }}
+                        {% if form.middle_initial.errors %}<span class="error-text">{{ form.middle_initial.errors }}</span>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.phone_number.id_for_label }}">Mobile Number</label>
+                        {{ form.phone_number }}
+                        {% if form.phone_number.errors %}<span class="error-text">{{ form.phone_number.errors }}</span>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.address.id_for_label }}">Home Address</label>
+                    {{ form.address }}
+                    {% if form.address.errors %}<span class="error-text">{{ form.address.errors }}</span>{% endif %}
+                </div>
+            </div>
+            <!-- Step 3: Personal Details -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="step-number">3</span>
+                    <h3>Personal Details</h3>
+                </div>
+
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.date_of_birth.id_for_label }}">Date of Birth *</label>
+                        {{ form.date_of_birth }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.gender.id_for_label }}">Sex *</label>
+                        {{ form.gender }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.religion.id_for_label }}">Religion</label>
+                        {{ form.religion }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.age.id_for_label }}">Age</label>
+                        {{ form.age }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.nationality.id_for_label }}">Nationality *</label>
+                        {{ form.nationality }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.country_of_birth.id_for_label }}">Country of Birth</label>
+                        {{ form.country_of_birth }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Passport & Academic Background -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="step-number">4</span>
+                    <h3>Passport & Academic Background</h3>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.passport_number.id_for_label }}">Passport Number *</label>
+                        {{ form.passport_number }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.confirm_passport_number.id_for_label }}">Confirm Passport Number *</label>
+                        {{ form.confirm_passport_number }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.passport_issue_date.id_for_label }}">Issue Date *</label>
+                        {{ form.passport_issue_date }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.passport_expiry_date.id_for_label }}">Expiry Date *</label>
+                        {{ form.passport_expiry_date }}
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.place_of_issue.id_for_label }}">Place of Issue</label>
+                    {{ form.place_of_issue }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.highest_education_level.id_for_label }}">Highest Education Level *</label>
+                        {{ form.highest_education_level }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.field_of_study.id_for_label }}">Course *</label>
+                        {{ form.field_of_study }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.graduation_year.id_for_label }}">Graduation Year *</label>
+                        {{ form.graduation_year }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.year_graduated.id_for_label }}">Year Graduated</label>
+                        {{ form.year_graduated }}
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.university.id_for_label }}">University</label>
+                        {{ form.university }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.secondary_specialization.id_for_label }}">Secondary Specialization</label>
+                        {{ form.secondary_specialization }}
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="{{ form.primary_specialization.id_for_label }}">Primary Specialization</label>
+                    {{ form.primary_specialization }}
+                </div>
+            </div>
+            <!-- Step 5: Additional Information & Documents -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="step-number">5</span>
+                    <h3>Additional Details & Documents</h3>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group checkbox-group">
+                        <label>Smoking Habits</label>
+                        <div style="display: flex; gap: 15px;">
+                            {% for radio in form.smoking_habits %}
+                            <div class="form-check">
+                                {{ radio.tag }}
+                                <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.shirt_size.id_for_label }}">Shirt Size</label>
+                        {{ form.shirt_size }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.shoe_size.id_for_label }}">Shoe Size</label>
+                        {{ form.shoe_size }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.profile_image.id_for_label }}">Profile Photo</label>
+                        {{ form.profile_image }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.passport_scan.id_for_label }}">Passport Scan <span style="color:red">*</span></label>
+                        {{ form.passport_scan }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.tor.id_for_label }}">Transcript of Records <span style="color:red">*</span></label>
+                        {{ form.tor }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.diploma.id_for_label }}">Diploma <span style="color:red">*</span></label>
+                        {{ form.diploma }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.good_moral.id_for_label }}">Good Moral Certificate <span style="color:red">*</span></label>
+                        {{ form.good_moral }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.nbi_clearance.id_for_label }}">NBI Clearance <span style="color:red">*</span></label>
+                        {{ form.nbi_clearance }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.license_scan.id_for_label }}">Driver's License</label>
+                        {{ form.license_scan }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.nc2_tesda.id_for_label }}">NC2 TESDA</label>
+                        {{ form.nc2_tesda }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.academic_certificate.id_for_label }}">Other Academic</label>
+                        {{ form.academic_certificate }}
+                    </div>
+                </div>
+            </div>
+            <!-- Form Errors -->
+            {% if form.non_field_errors %}
+                <div class="alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- Hidden field for OAuth provider -->
+            {% if oauth_data %}
+                <input type="hidden" name="oauth_provider" value="{{ oauth_data.provider }}">
+            {% endif %}
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-user-check"></i>
+                    Create Account
+                </button>
+            </div>
+
+            <!-- Sign In Link -->
+            <div class="form-footer">
+                <p>Already have an account? <a href="{% url 'login' %}">Sign in here</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/register-validation.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('registerForm');
+    
+    // Form submission validation
+    form.addEventListener('submit', function(e) {
+        if (!form.checkValidity()) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        form.classList.add('was-validated');
+    }, false);
+    
+    // Email confirmation validation
+    const emailInputs = document.querySelectorAll('input[id*="email"]');
+    const confirmEmailField = document.querySelector('input[name="confirm_email"]');
+    
+    if (confirmEmailField && emailInputs.length > 0) {
+        confirmEmailField.addEventListener('blur', function() {
+            const emailField = document.querySelector('input[name="email"]');
+            if (emailField && emailField.value !== confirmEmailField.value) {
+                confirmEmailField.classList.add('error');
+                confirmEmailField.setCustomValidity('Email addresses do not match');
+            } else if (emailField) {
+                confirmEmailField.classList.remove('error');
+                confirmEmailField.setCustomValidity('');
+            }
+        });
+    }
+    
+    // Passport number confirmation validation
+    const passportField = document.querySelector('input[name="passport_number"]');
+    const confirmPassportField = document.querySelector('input[name="confirm_passport_number"]');
+    
+    if (confirmPassportField && passportField) {
+        confirmPassportField.addEventListener('blur', function() {
+            if (passportField.value !== confirmPassportField.value) {
+                confirmPassportField.classList.add('error');
+                confirmPassportField.setCustomValidity('Passport numbers do not match');
+            } else {
+                confirmPassportField.classList.remove('error');
+                confirmPassportField.setCustomValidity('');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
