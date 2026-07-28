@@ -11,7 +11,7 @@ services:
       - key: DEBUG
         value: "False"
       - key: ALLOWED_HOSTS
-        value: agridjangoportal.onrender.com
+        value: "*"
       - key: DATABASE_URL
         fromDatabase:
           name: "agri-db"   # quoted for safety
@@ -30,7 +30,7 @@ services:
       # ── OAuth ─────────────────────────────────────────────────────────────────
       # Set these in the Render Dashboard → Environment (do NOT commit real values)
       - key: SITE_DOMAIN
-        value: agridjangoportal.onrender.com
+        sync: false   # Set manually in Render Dashboard or defaults to RENDER_EXTERNAL_HOSTNAME
       - key: GOOGLE_OAUTH_CLIENT_ID
         sync: false   # Set manually in Render Dashboard
       - key: GOOGLE_OAUTH_CLIENT_SECRET

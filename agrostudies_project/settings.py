@@ -23,24 +23,27 @@ DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
 # Allow hosts based on environment
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '0.0.0.0,localhost,127.0.0.1').split(',')
-# Always include Render domain for deployment
-ALLOWED_HOSTS.append('agridjangoportal.onrender.com')
+# Always include Render domain and subdomains
+ALLOWED_HOSTS.extend(['.onrender.com', 'agridjangoportal.onrender.com'])
+render_hostname = os.getenv('RENDER_EXTERNAL_HOSTNAME')
+if render_hostname:
+    ALLOWED_HOSTS.append(render_hostname)
+
 if DEBUG:
     # Development hosts - allow all localhost and 127.0.0.1 with any port
     ALLOWED_HOSTS.extend(['97c4d0ce-8162-4751-a7b9-9bdc67fea09e-00-1fmmcvyer92ik.kirk.replit.dev', '.replit.dev', '*'])
 
 # CSRF Trusted Origins for secure form submissions
 CSRF_TRUSTED_ORIGINS = [
+    'https://*.onrender.com',
     'https://agridjangoportal.onrender.com',
     'https://97c4d0ce-8162-4751-a7b9-9bdc67fea09e-00-1fmmcvyer92ik.kirk.replit.dev',
     'https://*.replit.dev',
     'https://127.0.0.1:8000',
     'https://localhost:8000',
-    'https://127.0.0.1:50804',
-    'https://127.0.0.1:53543',  # Added for development server
-    'http://127.0.0.1:52856',  # Browser preview proxy
-    'http://localhost:52856',  # Browser preview proxy
 ]
+if render_hostname:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{render_hostname}')
 
 # Application definition
 INSTALLED_APPS = [
