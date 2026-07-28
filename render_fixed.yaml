@@ -37,8 +37,8 @@ services:
       - key: GOOGLE_OAUTH_CLIENT_SECRET
         sync: false   # Set manually in Render Dashboard
 
-    # Fixed: Use && to chain commands properly
-    postDeployCommand: python manage.py migrate --noinput && python manage.py createsu && python manage.py setup_oauth
+    # Fixed: Use preDeployCommand (official Render key) and chain with &&
+    preDeployCommand: python manage.py migrate --noinput && python manage.py createsu && python manage.py setup_oauth
 
     # Health check configuration
     healthCheckPath: /
