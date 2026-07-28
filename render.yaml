@@ -1,6 +1,7 @@
 services:
   - type: web
     name: agridjangoportal
+    plan: free
     env: python
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: gunicorn agrostudies_project.wsgi:application
